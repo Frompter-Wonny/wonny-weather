@@ -73,6 +73,8 @@
 | `SPEC.md` | 상세 스펙 (화면·데이터·새로고침·엣지 케이스·수용 기준) |
 | `WORKLOG.txt` | 전체 작업 내역 1,075줄 (비판 루프 35라운드 상세 포함) |
 | `screenshots/` | 실기기 스크린샷 9장 (재현 정답 화면) |
+| `fixtures.json` | 검증 픽스처 입력-기대 쌍 |
+| `icons/` | 날씨/얼굴/옷 SVG 아이콘 에셋 |
 | `LICENSE` | MIT — 무료 사용 |
 
 ---
@@ -128,4 +130,6 @@ A 날씨날씨-style weather app + home-screen widget, built as a Muse Space. Th
 | `SPEC.md` | Detailed spec (screens, data, refresh, edge cases, acceptance criteria) |
 | `WORKLOG.txt` | Full work log, 1,075 lines (incl. 35 critique rounds in detail) |
 | `screenshots/` | 9 real-device screenshots (reproduction reference) |
+| `fixtures.json` | Verification fixtures (input/expected pairs) |
+| `icons/` | Weather/face/outfit SVG icon assets |
 | `LICENSE` | MIT — free to use |

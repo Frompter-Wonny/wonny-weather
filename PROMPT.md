@@ -1,6 +1,6 @@
 # 원샷 프롬프트 · One-shot prompt
 
-아래를 그대로 Muse(또는 코딩 에이전트)에 붙여넣으세요. 이 저장소의 `SPEC.md`와 `screenshots/`도 함께 주면 재현도가 크게 올라갑니다. 프롬프트만으로는 레이아웃 감각과 엣지 케이스까지는 재현되지 않습니다.
+아래를 그대로 Muse(또는 코딩 에이전트)에 붙여넣으세요. 이 저장소의 `FINAL_SPEC.md`(최우선), `SPEC.md`, `fixtures.json`, `icons/`, `screenshots/`도 함께 주면 재현도가 크게 올라갑니다. 프롬프트만으로는 레이아웃 감각과 엣지 케이스까지는 재현되지 않습니다.
 
 Paste this into Muse (or a coding agent). Giving it this repo's `SPEC.md` and `screenshots/` too raises fidelity a lot; the prompt alone won't reproduce layout feel and edge cases.
 
@@ -18,7 +18,7 @@ Paste this into Muse (or a coding agent). Giving it this repo's `SPEC.md` and `s
 ## 앱 화면 (위에서 아래로)
 1. 헤더 한 줄: 위치 이름 + 기준 시각(데이터 시간, 가져온 시각 아님) + 오래된 값 표시(해당 시)
 2. 큰 현재온도 + 날씨 아이콘 (밤에는 달, 일몰 후 해 아이콘 금지)
-3. 한 줄: 상태 + 최저(파랑)/최고(빨강) + 어제 같은 시간 비교
+3. 한 줄: 상태 + 최저(파랑)/최고(빨강) (어제 비교는 위젯에만)
 4. 브리핑 한 줄: 어제 비교·옷차림과 중복 금지, 괄호 숫자 금지. 눈이면 미끄럼 주의, 미세먼지 나쁘면 경고 한 문장 넣되 다른 문장 하나 빼서 길이 유지. 같은 사실 반복 금지.
 5. 칩 한 줄: 미세먼지(누르면 상세로 스크롤) + 옷차림(누르면 옷차림 탭). 터치 높이 44px, 시각 무게 균형.
 6. 시간별: 지금~내일 24:00만. 그 뒤는 일별에서. 오른쪽 가장자리 반원/pill 스크롤 핸들(드래그 가능, 터치 44px, 보이는 형태는 절제).
