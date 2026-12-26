@@ -957,7 +957,8 @@
    "rowExpected": {
     "hourlyFirst": "지금 -11°",
     "dailyToday": "오늘 -12° -2° 0.4mm"
-   }
+   },
+   "daily11Note": "일별 11일 대조는 fixtureA daily(11일) 사용, 실응답 daily는 4일 실측."
   }
  },
  "tabExpected": {

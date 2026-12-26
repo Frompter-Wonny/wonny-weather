@@ -338,3 +338,5 @@ if 동 패턴(/(.+?)(\d+)동$/ 또는 /(.+?)동$/):
 - 옷 아이콘 매핑: 얇은 셔츠=outfit-shirt, 가디건=outfit-cardigan, 긴팔=outfit-longsleeve, 얇은 바지=outfit-thinpants. 전종 2px 외곽선+linejoin round.
 
 - 신규 옷 색 등재: 셔츠 #FFFFFF, 가디건 #C9A227(니트와 색 같고 앞트임 흰선으로 구분), 긴팔 #7AC74F, 얇은 바지 #DCEEFF.
+
+- 새로고침 경계: 정시+10분 경계를 지난 뒤 첫 열람/렌더에서만 재조회, 그 전 캐시. 오래된 값 판정도 같은 경계.
