@@ -158,3 +158,96 @@
 강수 탭 접기 줄 "오후 3시부터 강수", 준비물 우산.
 픽스처 C (미세먼지 나쁨): PM2.5 42 → 나쁨 솔리드 칩, 브리핑 마스크 경고.
 경계 픽스처: fetchedAt 11:05/현재 11:09→캐시, 현재 11:10→재조회.
+
+
+## 동 단위 지오코딩 실해법
+- 1차: Open-Meteo Geocoding (language=ko).
+- 2차(동 단위): OpenStreetMap Nominatim
+  `GET https://nominatim.openstreetmap.org/search?q={검색어}&format=json&addressdetails=1&limit=10&accept-language=ko`
+  User-Agent 필수, 초당 1회 이하. 응답 address의 suburb/quarter/neighbourhood에서 동 이름 추출.
+- 검색어 정규화: 공백 제거 후 "이촌1동"→["이촌1동","이촌 1동","이촌동"] 변형으로 조회,
+  결과에서 동 이름이 검색어 동과 일치/포함하는 후보를 우선 정렬, 중복 좌표 제거.
+- 후보 합성: 동 후보가 1개만 나오면 같은 구 안의 형제 동(숫자만 다른 동)을
+  Nominatim으로 추가 조회해 목록에 넣는다. 수용: "이촌동"→이촌1동·이촌2동 둘 다.
+- 참고 좌표(중심 근사): 이촌1동 37.5225,126.9730 / 이촌2동 37.5160,126.9760.
+  실제 선택 시에는 검색 결과 좌표를 쓴다.
+- 역지오코딩: Nominatim reverse
+  `GET https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json&addressdetails=1&accept-language=ko&zoom=14`
+  address.suburb/quarter에서 동 이름, 없으면 borough/city_district, 없으면 city.
+  동을 지어내지 않는다.
+
+## MET symbol_code → WMO 코드
+clearsky→0, fair→1, partlycloudy→2, cloudy→3, fog→45,
+lightrain→61, rain→63, heavyrain→65, lightrainshowers→80, rainshowers→81,
+heavyrainshowers→82, lightsnow→71, snow→73, heavysnow→75,
+lightsnowshowers→85, snowshowers→85, heavysnowshowers→86,
+sleet→66, lightsleet→56, heavysleet→67, rainandthunder→95,
+snowandthunder→95, sleetandthunder→95. 접미사 _day/_night/_polartwilight 제거 후 매핑.
+- 체감 공식 하나로 확정: 호주 기상청 apparent temperature
+  AT = T + 0.33e − 0.70ws − 4.00, e = rh/100 × 6.105 × exp(17.27T/(237.7+T)),
+  T=기온°C, ws=풍속 m/s, rh=상대습도%.
+- 일별 집계: 강수는 next_1_hours가 있는 구간만 합산하고 next_6_hours와 중복 합산 금지.
+  1시간 해상도가 끝난 뒤 날짜는 next_6_hours만 합산. 일출/일몰/UV 결측 시 비움.
+
+## 공식 명세
+- 반올림: 온도는 Math.round(0.5 올림, 음수는 -10.5→-10). mm 소수 1자리.
+  m/s 소수 1자리. % 정수.
+- 온도 pill 위치: 표시 구간 시간별 전체 최저~최고에 양쪽 2° 패딩,
+  pct = (값-구간최저)/(구간최고-구간최저), 트랙 왼쪽 0%~오른쪽 100%로 선형.
+  체감/바람/습도 pill도 같은 방식(각 지표 구간).
+- 일별 막대: 전체 일별 최저의 최소~최고의 최대를 공통 스케일로,
+  각 날짜 최저~최고 구간을 막대로. 강수 막대: min(mm,10)/10.
+- 강수확률 표시: 확률 20% 미만이면 % 숨기고 mm만. 20% 이상 %와 mm 병기.
+  확률 null이면 mm만.
+- 풍향 16방위: 북, 북북동, 북동, 동북동, 동, 동남동, 남동, 남남동,
+  남, 남남서, 남서, 서남서, 서, 서북서, 북서, 북북서. 각 22.5°, 북=337.5–22.5°.
+  표기는 "북서풍"처럼 방위+풍.
+- 시각 표기: "오전 12:00 기준", 시간별 "지금/오전 1시/오후 4시",
+  자정은 일별 펼침에서 "자정", 날짜 "12.27", 요일 한 글자.
+- 시간별 목록 높이: 5행 표시 후 내부 스크롤. 핸들 높이 64px, 너비 18px,
+  오른쪽 가장자리 안쪽 4px, 위치는 스크롤 비율 선형.
+- 자동 스크롤: 펼친 날짜 헤더가 탭바 위 16px 지점에 오게.
+
+## 디자인 토큰 확정값
+- 폰트: 시스템 산세리프(Pretendard 있으면 우선), 굵기 제목 700/본문 500/보조 400.
+- 현재온도 80px/700, 섹션 제목 17px/700, 본문 16px, 보조 14px, 캡션 13px.
+- 위젯 현재온도 52px/700, 위젯 장소 16px/600, 5일 요일 14px/600, 5일 온도 15px/600.
+- 패딩: 화면 좌우 18px, 섹션 간격 24px, 행 높이 시간별 52px/일별 60px.
+- pill: 높이 36px, 최소 너비 64px, 반경 999px. 칩 높이 44px.
+- 위젯 medium 내부: 상단 행 24px, 온도 행 64px, 비교 행 24px, 구분선, 5일 행 나머지.
+  small: 장소 18px, 온도 40px, 최저/최고 15px, 칩 32px.
+  large: medium + 브리핑 20px + 시간별 4행.
+- 아이콘 형태: 달은 초승달 실루엣 #DCEEFF, 해는 원+8방향 광선 #FFC531,
+  구름은 둥근 뭉게 실루엣 #FFFFFF, 비는 파란 사선 3줄, 눈은 큰 눈송이 하나,
+  얼굴은 원+눈/입 곡선으로 등급 표정, 옷은 단색 실루엣(상의 노랑, 아우터 회청,
+  하의 흰색, 목도리 빨강). 이모지 대체 금지.
+
+## 옷차림/브리핑 세부
+- 옷차림 제목 기준 체감: 남은 오늘 중 최고 체감. 이유 문구도 같은 기준 명시.
+- 준비물 우선순위(4개 초과 시): 우산/방한화 > 목도리 > 장갑 > 핫팩 > 선크림.
+- 비/눈 시작 탐지: 현재 슬롯 이후 24시간 내 precipMm>0인 첫 슬롯 시각.
+  코드가 눈 계열이면 눈 문구, 비 계열이면 비 문구.
+- 브리핑 기본 템플릿: 맑음 "맑은 하루예요.", 흐림 "흐린 하루예요.",
+  추위(체감 -10 이하) "매서운 추위예요. 따뜻하게 입으세요.",
+  더위(체감 30+) "무더운 하루예요. 수분 챙기세요."
+
+## 상태 화면 와이어프레임 (스크린샷 없는 상태)
+- 위치 시트: 하단 시트, 검색 입력(돋보기+placeholder "동네 검색"),
+  현재 위치 버튼 행, 최근/즐겨찾기 섹션, 후보 행(장소명 bold+지역 보조+별 토글).
+  검색 디바운스 300ms, 후보 정렬은 동 일치 우선→거리/인구순.
+- 위치 미설정: 중앙 아이콘+"위치를 설정하세요"+검색 버튼+현재 위치 버튼.
+- 조회 실패: 중앙 문구+"다시 시도" 버튼, 캐시 있으면 캐시+오래된 값 표시.
+- 미세먼지 나쁨: 칩 솔리드 등급색+흰 텍스트, 브리핑 마스크 경고.
+- 라이트 위젯: 흰 배경, 검정 텍스트, 칩 아웃라인 회색, 최저/최고 색 유지.
+- 비 오는 낮: 배경은 같은 파랑, 아이콘 구름+비, 강수 탭 접기 줄 없음(바로 강수 행).
+
+## 아키텍처 스키마
+- getstate() → {places[], selectedPlace, weather{current,hourly[],daily[],air,source,yesterdaySameHourTemp}, fetchedAt, status{error,attemptedAt}}
+- refreshweather() → getstate와 동일, 강제 조회.
+- searchplaces({query}) → [{label, region, latitude, longitude, timezone}]
+- selectplace({label,region,latitude,longitude,timezone}) → getstate
+- selectexistingplace({placeId}) → getstate
+- reverseplace({latitude,longitude}) → {label, region, timezone}
+- togglefavorite({placeId}) / removeplace({placeId}) → getstate
+- 저장: places 테이블, settings 키값, snapshots 1행(날씨 JSON+fetchedAt+source).
+- 위젯 스냅샷: 캐시 JSON으로 즉시 렌더, 경계 지났으면 조회 후 재렌더.
