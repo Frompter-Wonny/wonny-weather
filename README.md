@@ -59,8 +59,8 @@
 
 ### 어떻게 만드나요
 
-1. [`PROMPT.md`](PROMPT.md)의 원샷 프롬프트를 Muse(또는 코딩 에이전트)에 붙여넣으세요.
-2. 세부 규칙이 필요하면 [`SPEC.md`](SPEC.md)를 함께 주세요.
+1. [`PROMPT.md`](PROMPT.md) + [`SPEC.md`](SPEC.md) + [`screenshots/`](screenshots/)를 Muse(또는 코딩 에이전트)에 함께 주세요. 프롬프트만으로는 레이아웃 감각과 엣지 케이스가 재현되지 않습니다.
+2. SPEC의 수용 기준 체크리스트로 캡처 검증하고, 비판 루프를 95점까지 돌리세요. 막히면 [`WORKLOG.txt`](WORKLOG.txt)의 라운드별 지적/수정을 같은 순서로 적용하세요.
 3. 만들어진 스페이스를 홈화면에 위젯으로 추가하세요.
 
 ### 파일
@@ -69,7 +69,9 @@
 |---|---|
 | `README.md` | 이 설명 페이지 (한글/영어) |
 | `PROMPT.md` | 원샷 제작 프롬프트 |
-| `SPEC.md` | 상세 스펙 (화면·데이터·새로고침·엣지 케이스) |
+| `SPEC.md` | 상세 스펙 (화면·데이터·새로고침·엣지 케이스·수용 기준) |
+| `WORKLOG.txt` | 전체 작업 내역 1,075줄 (비판 루프 35라운드 상세 포함) |
+| `screenshots/` | 실기기 스크린샷 9장 (재현 정답 화면) |
 | `LICENSE` | MIT — 무료 사용 |
 
 ---
@@ -111,8 +113,8 @@ A 날씨날씨-style weather app + home-screen widget, built as a Muse Space. Th
 
 ### How to build it
 
-1. Paste the one-shot prompt in [`PROMPT.md`](PROMPT.md) into Muse (or a coding agent).
-2. Add [`SPEC.md`](SPEC.md) when you need the detailed rules.
+1. Give Muse (or a coding agent) [`PROMPT.md`](PROMPT.md) + [`SPEC.md`](SPEC.md) + [`screenshots/`](screenshots/) together. The prompt alone won't reproduce layout feel and edge cases.
+2. Verify with SPEC's acceptance checklist and run the critique loop to 95. If stuck, apply the round-by-round fixes in [`WORKLOG.txt`](WORKLOG.txt) in order.
 3. Add the resulting Space to your home screen as a widget.
 
 ### Files
@@ -121,5 +123,7 @@ A 날씨날씨-style weather app + home-screen widget, built as a Muse Space. Th
 |---|---|
 | `README.md` | This page (Korean/English) |
 | `PROMPT.md` | One-shot build prompt |
-| `SPEC.md` | Detailed spec (screens, data, refresh, edge cases) |
+| `SPEC.md` | Detailed spec (screens, data, refresh, edge cases, acceptance criteria) |
+| `WORKLOG.txt` | Full work log, 1,075 lines (incl. 35 critique rounds in detail) |
+| `screenshots/` | 9 real-device screenshots (reproduction reference) |
 | `LICENSE` | MIT — free to use |
