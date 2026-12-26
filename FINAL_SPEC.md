@@ -336,3 +336,5 @@ if 동 패턴(/(.+?)(\d+)동$/ 또는 /(.+?)동$/):
 - 아이콘 인상: 둥근 모서리, 2px 외곽선, 단색 채움+한 단계 진한 음영선. icons/ SVG가 정답.
 
 - 옷 아이콘 매핑: 얇은 셔츠=outfit-shirt, 가디건=outfit-cardigan, 긴팔=outfit-longsleeve, 얇은 바지=outfit-thinpants. 전종 2px 외곽선+linejoin round.
+
+- 신규 옷 색 등재: 셔츠 #FFFFFF, 가디건 #C9A227(니트와 색 같고 앞트임 흰선으로 구분), 긴팔 #7AC74F, 얇은 바지 #DCEEFF.

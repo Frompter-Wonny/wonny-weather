@@ -75,7 +75,7 @@
 | `screenshots/` | 실기기 스크린샷 9장 (재현 정답 화면) |
 | `fixtures.json` | 검증 픽스처 입력-기대 쌍 |
 | `icons/` | 날씨/얼굴/옷 SVG 아이콘 에셋 |
-| `screenshots/states/` | 상태 화면 목업 8장 |
+| `screenshots/states/` | 상태 화면 실캡처+렌더 |
 | `LICENSE` | MIT — 무료 사용 |
 
 ---
@@ -133,5 +133,5 @@ A 날씨날씨-style weather app + home-screen widget, built as a Muse Space. Th
 | `screenshots/` | 9 real-device screenshots (reproduction reference) |
 | `fixtures.json` | Verification fixtures (input/expected pairs) |
 | `icons/` | Weather/face/outfit SVG icon assets |
-| `screenshots/states/` | State-screen renders |
+| `screenshots/states/` | State-screen captures and renders |
 | `LICENSE` | MIT — free to use |
