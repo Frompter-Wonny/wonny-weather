@@ -240,5 +240,82 @@
   "slot": "10:00",
   "now": "11:10",
   "expected": "기준 시각 옆 오래된 값 표시"
+ },
+ "apiSamples": {
+  "openMeteoForecast": {
+   "current": {
+    "time": "2026-12-27T00:00",
+    "temperature_2m": -10.1,
+    "apparent_temperature": -15.5,
+    "weather_code": 0,
+    "is_day": 0
+   },
+   "hourly": {
+    "time": [
+     "2026-12-27T00:00"
+    ],
+    "temperature_2m": [
+     -10.1
+    ]
+   },
+   "daily": {
+    "time": [
+     "2026-12-27"
+    ],
+    "temperature_2m_min": [
+     -11
+    ],
+    "temperature_2m_max": [
+     1
+    ]
+   }
+  },
+  "metNorway": {
+   "properties": {
+    "timeseries": [
+     {
+      "time": "2026-12-26T15:00:00Z",
+      "data": {
+       "instant": {
+        "details": {
+         "air_temperature": -10.1,
+         "relative_humidity": 52,
+         "wind_speed": 2.9,
+         "wind_from_direction": 307
+        }
+       },
+       "next_1_hours": {
+        "summary": {
+         "symbol_code": "clearsky_night"
+        },
+        "details": {
+         "precipitation_amount": 0
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "airQuality": {
+   "hourly": {
+    "time": [
+     "2026-12-27T00:00"
+    ],
+    "pm2_5": [
+     9
+    ],
+    "pm10": [
+     11
+    ]
+   }
+  },
+  "expectedParsed": {
+   "temp": -10,
+   "apparent": -16,
+   "code": 0,
+   "dustGrade": "좋음",
+   "sourceLabel": "예보 MET Norway · 미세먼지 Open-Meteo"
+  }
  }
 }

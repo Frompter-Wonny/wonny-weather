@@ -2,7 +2,7 @@
 
 아래를 그대로 Muse(또는 코딩 에이전트)에 붙여넣으세요. 이 저장소의 `FINAL_SPEC.md`(최우선), `SPEC.md`, `fixtures.json`, `icons/`, `screenshots/`도 함께 주면 재현도가 크게 올라갑니다. 프롬프트만으로는 레이아웃 감각과 엣지 케이스까지는 재현되지 않습니다.
 
-Paste this into Muse (or a coding agent). Giving it this repo's `SPEC.md` and `screenshots/` too raises fidelity a lot; the prompt alone won't reproduce layout feel and edge cases.
+Paste this into Muse (or a coding agent). Giving it `FINAL_SPEC.md` (wins conflicts), `SPEC.md`, `fixtures.json`, `icons/`, and `screenshots/` too raises fidelity a lot; the prompt alone won't reproduce layout feel and edge cases.
 
 ---
 
