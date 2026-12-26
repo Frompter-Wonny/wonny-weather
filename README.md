@@ -6,6 +6,20 @@
 
 [한국어](#한국어) · [English](#english)
 
+![홈화면 위젯 2×5](screenshots/widget.jpg)
+
+| 온도 | 옷차림 | 체감 |
+|---|---|---|
+| ![온도](screenshots/app-temperature.jpg) | ![옷차림](screenshots/app-outfit.jpg) | ![체감](screenshots/app-feels-like.jpg) |
+
+| 강수 | 바람 | 습도 |
+|---|---|---|
+| ![강수](screenshots/app-precipitation.jpg) | ![바람](screenshots/app-wind.jpg) | ![습도](screenshots/app-humidity.jpg) |
+
+| 일별 펼침 | 상세 |
+|---|---|
+| ![일별 펼침](screenshots/app-daily-expanded.jpg) | ![상세](screenshots/app-detail.jpg) |
+
 ---
 
 ## 한국어
