@@ -324,3 +324,5 @@ if 동 패턴(/(.+?)(\d+)동$/ 또는 /(.+?)동$/):
 
 - 핸들 끝 거동: 상/하단 끝에서 멈추고 튕김 없음. 검색 중 후보 영역은 기존 목록 유지+스피너.
 - 실 API 픽스처: fixtures.json apiSamples.realOpenMeteo20261227 (실조회 응답).
+
+- 픽스처 우선순위: apiSamples.realOpenMeteo20261227(실응답) > fixtureA(합성, 화면 문구 검증용) > apiSamples 축약본(형태 참고용).
