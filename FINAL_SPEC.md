@@ -205,7 +205,7 @@ snowandthunder→95, sleetandthunder→95. 접미사 _day/_night/_polartwilight 
 - 자동 스크롤: 펼친 날짜 헤더가 탭바 위 16px 지점에 오게.
 
 ## 디자인 토큰 확정값
-- 폰트: Pretendard 단일 확정(없으면 시스템 산세리프), 굵기 제목 700/본문 500/보조 400.
+- 폰트: Pretendard CDN 고정(아래 링크), 굵기 제목 700/본문 500/보조 400.
 - 현재온도 80px/700, 섹션 제목 17px/700, 본문 16px, 보조 14px, 캡션 13px.
 - 위젯 현재온도 52px/700, 위젯 장소 16px/600, 5일 요일 14px/600, 5일 온도 15px/600.
 - 패딩: 화면 좌우 18px, 섹션 간격 24px, 행 높이 시간별 52px/일별 60px.
@@ -310,7 +310,7 @@ if 동 패턴(/(.+?)(\d+)동$/ 또는 /(.+?)동$/):
   위치 전환 시에도 기존 화면 유지 후 새 값으로 교체.
 - 탭 인디케이터: 선택 탭 아이콘+라벨 흰색 볼드, 비선택 흰색 55%, 밑줄 없음.
 - 페이드 힌트: 하단 24px, 배경색→투명 그라데이션.
-- 폰트 단일 확정: Pretendard, 없으면 시스템 산세리프(폭 차이 허용 오차 내).
+- 폰트 단일 확정: Pretendard CDN 고정.
 - MET 어제 비교: 직전 스냅샷의 어제 같은 시간 값을 최대 48시간 이어받기,
   없으면 어제 비교 숨김.
 - 지오코딩 검증: Nominatim "이촌동" 조회 시 용산구 이촌1동/이촌2동 후보가
@@ -340,4 +340,4 @@ if 동 패턴(/(.+?)(\d+)동$/ 또는 /(.+?)동$/):
 - 신규 옷 색 등재: 셔츠 #FFFFFF, 가디건 #C9A227(니트와 색 같고 앞트임 흰선으로 구분), 긴팔 #7AC74F, 얇은 바지 #DCEEFF.
 
 - 새로고침 경계: 정시+10분 경계를 지난 뒤 첫 열람/렌더에서만 재조회, 그 전 캐시. 오래된 값 판정도 같은 경계.
-- 폰트 로딩: Pretendard CDN https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css 를 링크해 폴백 폭 차이를 제거한다. 오프라인이면 시스템 산세리프 허용 오차 내.
+- 폰트 로딩: Pretendard CDN https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css 를 링크해 폴백 폭 차이를 제거한다. 오프라인 폴백은 허용 오차 내로 간주.
