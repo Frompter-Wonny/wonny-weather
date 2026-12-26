@@ -604,5 +604,37 @@
   "wind": "북서풍 2.9m/s · 약함",
   "humidity": "습도 52% · 쾌적함",
   "outfit": "맨투맨 + 롱 패딩"
+ },
+ "geocodingValidation": {
+  "queriedAt": "2026-12-27",
+  "query": "Nominatim search q=이촌동",
+  "actualResults": [
+   {
+    "name": "이촌동",
+    "lat": 37.5192594,
+    "lon": 126.9665446,
+    "address": {
+     "legal": "이촌동",
+     "borough": "용산구",
+     "city": "서울특별시"
+    }
+   },
+   {
+    "name": "이촌동",
+    "lat": 37.52086,
+    "lon": 126.96612,
+    "address": {
+     "quarter": "이촌동",
+     "suburb": "이촌1동",
+     "borough": "용산구",
+     "city": "서울특별시"
+    }
+   }
+  ],
+  "finding": "이촌2동은 직접 반환되지 않음. 형제 동 의사코드로 이촌2동 추가 조회 필요.",
+  "expectedAfterSynthesis": [
+   "용산구 이촌1동",
+   "용산구 이촌2동"
+  ]
  }
 }
