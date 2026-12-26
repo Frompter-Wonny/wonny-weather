@@ -59,7 +59,7 @@
 
 ### 어떻게 만드나요
 
-1. [ `FINAL_SPEC.md`](FINAL_SPEC.md)(최우선) + [`PROMPT.md`](PROMPT.md) + [`SPEC.md`](SPEC.md) + [`screenshots/`](screenshots/)를 Muse(또는 코딩 에이전트)에 함께 주세요. 프롬프트만으로는 레이아웃 감각과 엣지 케이스가 재현되지 않습니다.
+1. [ `FINAL_SPEC.md`](FINAL_SPEC.md)(최우선) + [`PROMPT.md`](PROMPT.md) + [ `SPEC.md`](SPEC.md) + [`fixtures.json`](fixtures.json) + [`icons/`](icons/) + [`screenshots/`](screenshots/)를 Muse(또는 코딩 에이전트)에 함께 주세요. 프롬프트만으로는 레이아웃 감각과 엣지 케이스가 재현되지 않습니다.
 2. SPEC의 수용 기준 체크리스트로 캡처 검증하고, 비판 루프를 95점까지 돌리세요. WORKLOG는 이력 참고용(폐기 결정 포함, 적용 금지), 충돌 시 FINAL_SPEC 우선.
 3. 만들어진 스페이스를 홈화면에 위젯으로 추가하세요.
 
@@ -117,7 +117,7 @@ A 날씨날씨-style weather app + home-screen widget, built as a Muse Space. Th
 
 ### How to build it
 
-1. Give Muse (or a coding agent) [ `FINAL_SPEC.md`](FINAL_SPEC.md) (wins conflicts) + [`PROMPT.md`](PROMPT.md) + [`SPEC.md`](SPEC.md) + [`screenshots/`](screenshots/) together. The prompt alone won't reproduce layout feel and edge cases.
+1. Give Muse (or a coding agent) [ `FINAL_SPEC.md`](FINAL_SPEC.md) (wins conflicts) + [`PROMPT.md`](PROMPT.md) + [ `SPEC.md`](SPEC.md) + [`fixtures.json`](fixtures.json) + [`icons/`](icons/) + [`screenshots/`](screenshots/) together. The prompt alone won't reproduce layout feel and edge cases.
 2. Verify with SPEC's acceptance checklist and run the critique loop to 95. WORKLOG is history only (contains retired decisions, do not apply); FINAL_SPEC wins conflicts.
 3. Add the resulting Space to your home screen as a widget.
 
@@ -133,4 +133,5 @@ A 날씨날씨-style weather app + home-screen widget, built as a Muse Space. Th
 | `screenshots/` | 9 real-device screenshots (reproduction reference) |
 | `fixtures.json` | Verification fixtures (input/expected pairs) |
 | `icons/` | Weather/face/outfit SVG icon assets |
+| `screenshots/states/` | State-screen renders |
 | `LICENSE` | MIT — free to use |
