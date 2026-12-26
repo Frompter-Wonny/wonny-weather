@@ -635,6 +635,23 @@
   "expectedAfterSynthesis": [
    "용산구 이촌1동",
    "용산구 이촌2동"
-  ]
+  ],
+  "siblingQuery": {
+   "query": "이촌2동 용산구",
+   "actualResults": [
+    {
+     "name": "이촌2동",
+     "lat": 37.5237977,
+     "lon": 126.9544925,
+     "address": {
+      "suburb": "이촌2동",
+      "borough": "용산구",
+      "city": "서울특별시",
+      "postcode": "04374"
+     }
+    }
+   ],
+   "finding": "형제 동 보완 쿼리가 이촌2동을 실제로 반환함. 합성 경로 끝까지 동작 확인."
+  }
  }
 }
