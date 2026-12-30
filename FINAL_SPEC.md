@@ -37,7 +37,7 @@
 ### Open-Meteo 예보 (기본)
 `GET https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&timezone=auto&past_days=1&forecast_days=11&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max`
 - 현재값: current 필드. 시간별: hourly 배열을 현재 슬롯부터.
-- 오늘 최저/최고: daily temperature_2m_min/max[오늘]. 어제 같은 시간: hourly에서 어제 같은 시각 temperature_2m.
+- 하루 최저/최고: 해당 날짜 현지 00:00~다음 날 00:00 직전(0시-0시) 시간별 기온으로 직접 계산한다. API daily min/max를 그대로 쓰지 않는다(날짜 경계 밖 값이 섞일 수 있음). 앱 헤더·일별·위젯·브리핑 모두 같은 기준. 어제 같은 시간: hourly에서 어제 같은 시각 temperature_2m.
 - 체감: apparent_temperature 필드 그대로(자체 계산 금지).
 
 ### Open-Meteo 대기질 (미세먼지)
@@ -52,7 +52,7 @@
 - next_1_hours/next_6_hours.summary.symbol_code → 날씨 코드로 매핑,
   details.precipitation_amount → 강수 mm. 강수확률 없음(null 유지).
 - 체감: 아래 호주 기상청 공식으로 계산한다(단일 확정).
-- 일별 최저/최고: timeseries를 현지 날짜로 집계. 먼 날짜는 6시간 간격.
+- 일별 최저/최고: timeseries를 현지 날짜 0시-0시 구간으로 집계. 다음 날 새벽 값을 전날 최저에 섞지 않는다. 먼 날짜는 6시간 간격 값만으로 계산.
 - 429 이후 UTC 자정까지 Open-Meteo 예보 재시도 금지.
 
 ### 위치 검색/역지오코딩
@@ -301,8 +301,7 @@ if 동 패턴(/(.+?)(\d+)동$/ 또는 /(.+?)동$/):
   새로고침 실패 시 토스트 없이 오래된 값 표시만.
 - 구/시 힌트 획득: 1차 후보의 region에서 구/시 추출, 없으면 검색어 토큰 중 구/시로 끝나는 단어,
   그래도 없으면 힌트 없이 조회 후 30km 규칙으로 거른다. 기준 후보는 1차 결과 첫 항목.
-- MET 6시간 구간 min/max: 구간 양끝 instant 온도와 구간 내 극값 추정으로
-  min은 양끝 중 낮은 값-1°, max는 높은 값+1° 보정. 대표 코드 동률은 심한 날씨 우선.
+- MET 6시간 구간도 0시-0시 날짜 경계를 넘지 않게 자른 뒤 그 날짜 안의 값만으로 최저/최고를 계산한다. 경계 밖 극값 보정으로 다른 날짜 값을 끌어오지 않는다. 대표 코드 동률은 심한 날씨 우선.
 - 대기질 슬롯: 현재 시각 이하 가장 가까운 pm 슬롯, 2시간 넘게 오래되면 결측 처리.
 - 시간대 역산: tz-lookup(JS), 실패 시 기기 시간대.
 - API 원본 픽스처는 fixtures.json의 apiSamples 참조.
